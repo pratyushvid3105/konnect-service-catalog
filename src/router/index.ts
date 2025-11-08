@@ -8,6 +8,21 @@ const router = createRouter({
       name: 'home',
       component: () => import('../views/PageHome.vue'),
     },
+    {
+      path: '/organisation',
+      name: 'organisation',
+      component: () => import('../views/PageOrganisation.vue'),
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: () => import('../views/PageSettings.vue'),
+    },
+    {
+      path: '/packages/new',
+      name: 'service-package-create',
+      component: () => import('../views/PageServicePackageCreate.vue'),
+    },
   ],
 })
 

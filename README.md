@@ -102,10 +102,10 @@ The search endpoint is configured to search the following fields for each servic
 
 ```ts
 {
-  id: string;
-  name: string;
-  description: string;
-  type: string;
+  id: string
+  name: string
+  description: string
+  type: string
 }
 ```
 
@@ -194,3 +194,43 @@ pnpm commit
 ```
 
 This will trigger the Commitizen interactive prompt for building your commit message.
+
+---
+
+## Implementation Notes
+
+### Design Considerations
+
+**Architecture**: Built with Vue 3 Composition API and TypeScript for type safety and modern component patterns. State management uses Pinia for centralized, reactive data flow across the service catalog and package creation flows.
+
+**Component Strategy**: Separated concerns into presentation (`ServiceCard`, `ServicePagination`), container (`ServiceCatalog`), and layout (`AppHeader`) components. Created reusable primitives (`BaseModal`, `PackageStepIndicator`) to promote modularity and avoid duplication.
+
+**Styling Approach**: Used scoped SCSS to prevent style leakage while maintaining design consistency. Applied BEM-inspired naming conventions for clarity. Prioritized Figma fidelity while adding responsive breakpoints for mobile/tablet viewports.
+
+**State & Data Flow**: Implemented debounced search (350ms) to reduce API calls. Client-side pagination for performance. The `serviceCatalog` store manages search, pagination, and caching; `servicePackages` handles package creation state.
+
+### Assumptions
+
+- **Search Behavior**: Assumed debouncing is preferred over instant search to reduce server load.
+- **Version Modal**: Clicking a service card opens version history only if versions exist (prevents empty modal states).
+- **Service Package Creation**: Interpreted "stretch goal" as a full multi-step wizard with validation, live preview, and success confirmation—demonstrating production-ready UX patterns.
+- **Browser Support**: Targeted modern evergreen browsers (Chrome, Firefox, Safari, Edge) with ES2020+ features.
+
+### Trade-offs
+
+**Client-side pagination** over server-side for this exercise—faster UX for small datasets, but would require server pagination at scale.
+
+**Inline SVGs** for pagination arrows instead of imported assets—enables dynamic color control via CSS `fill`, improving accessibility and reducing asset requests.
+
+**Modal overflow handling** via `document.body.style.overflow`—simple and effective, though a dedicated modal manager would be more robust for multiple concurrent modals.
+
+**Custom formatters** instead of libraries like `date-fns`—keeps bundle size small and provides exact control, though sacrifices i18n flexibility.
+
+### What I'd Improve With More Time
+
+- Add skeleton loaders during initial data fetch
+- Implement keyboard navigation (arrow keys) for service cards
+- Add animation/transition polish (page transitions, card hover states)
+- Expand test coverage to include integration tests and edge cases
+- Add error boundary components for graceful failure handling
+- Implement service package editing/deletion flows

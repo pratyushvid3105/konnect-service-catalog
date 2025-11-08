@@ -1,54 +1,43 @@
-<template>
-  <header>
-    <div class="nav">
-      <router-link to="/">
-        Home
-      </router-link>
-    </div>
-  </header>
-  <main>
-    <router-view />
-  </main>
-</template>
-
 <script lang="ts">
 import { defineComponent } from 'vue'
+import AppHeader from '@/components/layout/AppHeader.vue'
 
 export default defineComponent({
   name: 'App',
+  components: {
+    AppHeader,
+  },
 })
 </script>
 
-<style lang="scss" scoped>
-.nav {
-  border-bottom: 1px solid #333;
-  margin-bottom: 4rem;
-  padding: 16px;
+<template>
+  <div class="app-shell">
+    <AppHeader />
+    <main class="app-main">
+      <router-view />
+    </main>
+  </div>
+</template>
 
-  a {
-    color: blue;
-    font-weight: 700;
+<style scoped lang="scss">
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: 70px;
+}
 
-    &.router-link-exact-active {
-      color: green;
-    }
+.app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 24px;
+}
+
+@media (max-width: 960px) {
+  .app-main {
+    padding: 16px;
   }
-}
-</style>
-
-<style lang="scss">
-// Unscoped styles for html and body
-html {
-  font-size: 10px;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  font-size: 1.6rem;
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 0 auto;
 }
 </style>

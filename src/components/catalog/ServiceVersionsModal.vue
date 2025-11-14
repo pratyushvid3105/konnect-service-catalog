@@ -6,12 +6,6 @@ import type { ServiceSummary, ServiceVersion } from '@/types/service'
 import { formatRelativeDays } from '@/utils/format'
 import { getDeveloperInitials } from '@/utils/service'
 
-interface DecoratedVersion extends ServiceVersion {
-  updatedRelative: string
-  tags: Array<{ name: string, isActive: boolean }>
-  developer?: ServiceVersion['developer'] & { initials: string }
-}
-
 function mapTypeToTags(
   type: string,
 ): Array<{ name: string, isActive: boolean }> {
@@ -41,7 +35,7 @@ export default defineComponent({
       () => `Versions (${props.service.versions.length})`,
     )
 
-    const decoratedVersions = computed<DecoratedVersion[]>(() => {
+    const decoratedVersions = computed(() => {
       const versions = [...props.service.versions]
 
       return versions

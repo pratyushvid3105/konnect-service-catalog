@@ -10,12 +10,6 @@ import {
 } from '@/utils/format'
 import { getServiceDevelopers, getServiceStatus } from '@/utils/service'
 
-interface MetricDisplay {
-  label: string
-  value: string
-  variant: 'primary' | 'muted'
-}
-
 export default defineComponent({
   name: 'ServiceCard',
   props: {
@@ -28,14 +22,14 @@ export default defineComponent({
   setup(props, { emit }) {
     const status = computed(() => getServiceStatus(props.service))
     const description = computed(
-      () => props.service.description || 'No description provided',
+      () => props.service.description || 'No description provided'
     )
     const hasVersions = computed(() => props.service.versions.length > 0)
     const versionLabel = computed(() =>
-      formatVersionCount(props.service.versions.length),
+      formatVersionCount(props.service.versions.length)
     )
 
-    const metrics = computed<MetricDisplay[]>(() => {
+    const metrics = computed(() => {
       const metricsData = props.service.metrics
       if (!metricsData) {
         return []
@@ -66,12 +60,12 @@ export default defineComponent({
     })
 
     const serviceDevelopers = computed(() =>
-      getServiceDevelopers(props.service),
+      getServiceDevelopers(props.service)
     )
 
     const visibleAvatars = computed(() => serviceDevelopers.value.slice(0, 2))
     const extraAvatarsCount = computed(() =>
-      Math.max(serviceDevelopers.value.length - 2, 0),
+      Math.max(serviceDevelopers.value.length - 2, 0)
     )
 
     const handleSelect = () => {
@@ -114,17 +108,10 @@ export default defineComponent({
   >
     <header class="service-card__header">
       <div class="service-card__status">
-        <img
-          alt=""
-          aria-hidden="true"
-          :src="status.icon"
-        >
+        <img alt="" aria-hidden="true" :src="status.icon" />
         <span>{{ status.label }}</span>
       </div>
-      <span
-        v-if="hasVersions"
-        class="service-card__versions"
-      >
+      <span v-if="hasVersions" class="service-card__versions">
         {{ versionLabel }}
       </span>
     </header>
@@ -144,10 +131,7 @@ export default defineComponent({
         class="service-card__footer-content"
       >
         <div class="service-card__metrics">
-          <div
-            v-if="metrics[0]"
-            class="service-card__metric"
-          >
+          <div v-if="metrics[0]" class="service-card__metric">
             <span
               aria-hidden="true"
               class="service-card__metric-dot service-card__metric-dot--primary"
@@ -160,10 +144,7 @@ export default defineComponent({
             }}</span>
           </div>
 
-          <div
-            v-if="metrics[1]"
-            class="service-card__metric"
-          >
+          <div v-if="metrics[1]" class="service-card__metric">
             <span
               aria-hidden="true"
               class="service-card__metric-dot service-card__metric-dot--primary"
@@ -176,10 +157,7 @@ export default defineComponent({
             }}</span>
           </div>
 
-          <div
-            v-if="requestsErrors"
-            class="service-card__metric"
-          >
+          <div v-if="requestsErrors" class="service-card__metric">
             <span
               aria-hidden="true"
               class="service-card__metric-dot service-card__metric-dot--primary"
@@ -190,10 +168,7 @@ export default defineComponent({
             <span class="service-card__metric-label">{{
               requestsErrors.left.label
             }}</span>
-            <span
-              aria-hidden="true"
-              class="service-card__metric-sep"
-            >·</span>
+            <span aria-hidden="true" class="service-card__metric-sep">·</span>
             <span class="service-card__metric-value">{{
               requestsErrors.right.value
             }}</span>
@@ -203,10 +178,7 @@ export default defineComponent({
           </div>
         </div>
 
-        <div
-          v-if="visibleAvatars.length"
-          class="service-card__avatars"
-        >
+        <div v-if="visibleAvatars.length" class="service-card__avatars">
           <div
             v-for="avatar in visibleAvatars"
             :key="avatar.id"
@@ -217,7 +189,7 @@ export default defineComponent({
               v-if="avatar.avatar"
               :alt="`${avatar.name} avatar`"
               :src="avatar.avatar"
-            >
+            />
             <span v-else>{{ avatar.initials }}</span>
           </div>
           <span
@@ -228,14 +200,8 @@ export default defineComponent({
           </span>
         </div>
       </div>
-      <div
-        v-else
-        class="service-card__placeholder"
-      >
-        <span
-          aria-hidden="true"
-          class="service-card__placeholder-dot"
-        />
+      <div v-else class="service-card__placeholder">
+        <span aria-hidden="true" class="service-card__placeholder-dot" />
         <span>Not configured with runtime yet</span>
       </div>
     </footer>
